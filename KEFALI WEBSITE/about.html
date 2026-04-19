@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | KefaliHair Story</title>
+    <link rel="stylesheet" href="css/index.css">
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .about-hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/images/about_hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        .story-section {
+            padding: 100px 0;
+        }
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .story-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+        .value-item h3 {
+            margin-bottom: 15px;
+            color: var(--luxury-gold);
+        }
+
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; gap: 40px; }
+            .values-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="section-title" style="color: white; border-bottom: none; font-size: 3.5rem;">Definers of Luxury Hair</h1>
+            <p style="font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;">Authenticity. Quality. Expertise.</p>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-img reveal">
+                    <img src="assets/images/brand_story.jpg" alt="KefaliHair Brand Story">
+                </div>
+                <div class="story-content reveal">
+                    <span class="section-subtitle">Our Heritage</span>
+                    <h2>The KefaliHair Standard</h2>
+                    <p>KefaliHair was founded in Kampala with a single mission: to provide women with access to the highest quality raw donor human hair sourced directly from international origins.</p>
+                    <p>We recognized a gap in the market for truly authentic, unprocessed hair that stands the test of time. Every strand we offer represents our commitment to quality and the natural beauty of human hair.</p>
+                    <p>Our expertise goes beyond selection. We specialize in the art of customization, ensuring that every wig is a masterpiece tailored to the individual queen wearing it.</p>
+                </div>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-item reveal">
+                    <h3>Global Sourcing</h3>
+                    <p>We travel and partner with trusted donors internationally to source 100% raw, one-donor hair.</p>
+                </div>
+                <div class="value-item reveal">
+                    <h3>Artisanal Finish</h3>
+                    <p>Our barbers and stylists are artisans who treat each installation as a work of art.</p>
+                </div>
+                <div class="value-item reveal">
+                    <h3>Unwavering Trust</h3>
+                    <p>We believe in transparency. What you see is what you get—no fibers, no synthetics, only pure luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "raw-body-wave-24",
+    "name": "Raw Body Wave - 24 inches",
+    "price": 1200000,
+    "category": "Raw Donor Hair",
+    "texture": "Body Wave",
+    "length": "24\"",
+    "origin": "International Sourced Raw Donor",
+    "description": "Premium luxury raw donor hair with natural body wave texture. Thick from root to tip, minimal shedding, and long-lasting quality.",
+    "images": [
+      "assets/images/body-wave-1.jpg",
+      "assets/images/body-wave-2.jpg"
+    ]
+  },
+  {
+    "id": "raw-straight-20",
+    "name": "Raw Straight - 20 inches",
+    "price": 950000,
+    "category": "Raw Donor Hair",
+    "texture": "Straight",
+    "length": "20\"",
+    "origin": "International Sourced Raw Donor",
+    "description": "Sleek and silky raw donor straight hair. Can be styled, curled, and dyed while maintaining its premium shine and strength.",
+    "images": [
+      "assets/images/straight-1.jpg"
+    ]
+  },
+  {
+    "id": "luxury-loose-wave-22",
+    "name": "Luxury Loose Wave - 22 inches",
+    "price": 1100000,
+    "category": "Custom Wigs",
+    "texture": "Loose Wave",
+    "length": "22\"",
+    "origin": "International Sourced Raw Donor",
+    "description": "Expertly customized loose wave wig. Ready to wear with professional installation and styling included.",
+    "images": [
+      "assets/images/loose-wave-1.jpg"
+    ]
+  },
+  {
+    "id": "raw-deep-wave-26",
+    "name": "Raw Deep Wave - 26 inches",
+    "price": 1500000,
+    "category": "Raw Donor Hair",
+    "texture": "Deep Wave",
+    "length": "26\"",
+    "origin": "International Sourced Raw Donor",
+    "description": "Voluminous deep wave texture. Highly durable and maintains its curl pattern even after multiple washes.",
+    "images": [
+      "assets/images/deep-wave-1.jpg"
+    ]
+  }
+]

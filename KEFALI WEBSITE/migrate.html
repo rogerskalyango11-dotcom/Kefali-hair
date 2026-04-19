@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KefaliHair | Data Migration</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body style="padding: 50px; text-align: center;">
+    <h1 class="luxury-font">Data Migration Tool</h1>
+    <p>This tool will move your products from <code>products.json</code> to Firebase Firestore.</p>
+    <div id="status" style="margin-top: 30px; font-weight: bold;">Ready to migrate.</div>
+    <button id="migrate-btn" class="btn btn-gold" style="margin-top: 20px;">Start Migration</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('migrate-btn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            status.textContent = "Starting...";
+            
+            try {
+                // Wait for Firebase to initialize (injected by main.js)
+                if (typeof db === 'undefined') {
+                    status.textContent = "Firebase is not initialized. Please ensure your config in js/firebase-config.js is correct.";
+                    return;
+                }
+
+                const response = await fetch('data/products.json');
+                const products = await response.json();
+                
+                status.textContent = `Found ${products.length} products. Migrating...`;
+
+                for (const p of products) {
+                    const { id, ...data } = p; // remove old ID
+                    data.timestamp = firebase.firestore.FieldValue.serverTimestamp();
+                    await db.collection('products').add(data);
+                }
+
+                status.textContent = "Migration Complete! You can now delete this file and data/products.json.";
+            } catch (error) {
+                status.textContent = "Migration Failed: " + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

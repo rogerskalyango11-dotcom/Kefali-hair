@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | KefaliHair Kampala</title>
+    <link rel="stylesheet" href="css/index.css">
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .contact-hero {
+            padding: 150px 0 60px;
+            background-color: var(--nude-beige);
+            text-align: center;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+        .contact-info-boxes {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .info-box {
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--nude-dark);
+        }
+        .info-box h3 {
+            color: var(--luxury-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .map-container {
+            height: 400px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .map-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .payment-methods {
+            margin-top: 40px;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--nude-dark);
+        }
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="contact-hero">
+        <div class="container">
+            <span class="section-subtitle">Get in Touch</span>
+            <h1 class="section-title">Visit Our Studio</h1>
+            <p>We are located in the heart of Kampala. Reach out for consultations or appointments.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container contact-grid">
+            <div class="reveal">
+                <div class="contact-info-boxes">
+                    <div class="info-box">
+                        <h3>Our Location</h3>
+                        <p>New Pioneer Mall, Shop PG 49</p>
+                        <p>Kampala, Uganda</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Phone Contact</h3>
+                        <p>Primary: 0759 439 246</p>
+                        <p>WhatsApp: 0781 188 323</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Opening Hours</h3>
+                        <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                        <p>Sunday: By Appointment</p>
+                    </div>
+                </div>
+
+                <div class="mt-40">
+                    <a href="https://wa.me/256781188323" class="btn btn-gold" style="width: 100%; text-align: center;">Message us on WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <h3 class="luxury-font">Find Us at New Pioneer Mall</h3>
+                        <p>Located on Plot 24, Kampala Road. Visit Shop PG 49 for the ultimate hair experience.</p>
+                        <img src="assets/images/map_placeholder.jpg" alt="Map Location" style="margin-top:20px; opacity:0.7;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container payment-methods reveal">
+            <h3>Accepted Payment Methods</h3>
+            <div class="payment-icons">
+                <span>MOBILE MONEY</span>
+                <span>CASH ON DELIVERY</span>
+                <span>BANK TRANSFER</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

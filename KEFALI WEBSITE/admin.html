@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | KefaliHair</title>
+    <link rel="stylesheet" href="css/index.css">
+    
+    <!-- Supabase Core (Move to head for faster connection) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-section { padding: 150px 0 100px; }
+        .login-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--nude-beige);
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .login-card h2 { margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--nude-dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #admin-panel { display: none; }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--nude-dark);
+            padding-bottom: 20px;
+        }
+        .product-list-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .product-list-table th, .product-list-table td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .product-thumb { width: 50px; height: 50px; object-fit: cover; }
+        .action-btns { display: flex; gap: 10px; }
+        .btn-sm { padding: 5px 15px; font-size: 0.75rem; }
+        .btn-danger { background: #ff4444; color: white; }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="admin-section">
+        <div class="container">
+            
+            <!-- Login State -->
+            <div id="login-form" class="reveal active">
+                <div class="login-card">
+                    <h2 class="luxury-font">Admin Login</h2>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="admin@kefalihair.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="handleLogin()">Login</button>
+                    <p id="login-error" style="color: red; margin-top: 15px; font-size: 0.8rem; display: none;"></p>
+                </div>
+            </div>
+
+            <!-- Dashboard State -->
+            <div id="admin-panel">
+                <div class="dashboard-header">
+                    <div>
+                        <span class="section-subtitle">Management</span>
+                        <h2 class="luxury-font">Admin Dashboard</h2>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-gold" onclick="openAddModal()">+ Add Product</button>
+                        <button class="btn btn-outline" onclick="openVideoModal()">+ Upload Advert</button>
+                        <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 60px;">
+                    <h3 class="luxury-font" style="margin-bottom: 20px;">Wig Products</h3>
+                    <div class="table-responsive">
+                        <table class="product-list-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-list-body">
+                                <!-- Products injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="luxury-font" style="margin-bottom: 20px;">Video Adverts</h3>
+                    <div class="table-responsive">
+                        <table class="product-list-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="video-list-body">
+                                <!-- Videos injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Add/Edit Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">✕</span>
+            <h2 id="modal-title" class="luxury-font" style="margin-bottom: 30px;">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="prod-name" required placeholder="e.g. Raw Body Wave">
+                </div>
+                <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Price (UGX)</label>
+                        <input type="number" id="prod-price" required placeholder="1200000">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="prod-category">
+                            <option value="Raw Donor Hair">Raw Donor Hair</option>
+                            <option value="Custom Wigs">Custom Wigs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Texture</label>
+                        <input type="text" id="prod-texture" placeholder="Body Wave">
+                    </div>
+                    <div class="form-group">
+                        <label>Length</label>
+                        <input type="text" id="prod-length" placeholder="24 inches">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Origin</label>
+                    <input type="text" id="prod-origin" placeholder="International Sourced">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="prod-desc" rows="3" placeholder="Premium luxury raw hair..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" id="prod-image-file" accept="image/*">
+                    <p id="upload-status" style="font-size: 0.8rem; color: var(--luxury-gold); margin-top: 5px;"></p>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVideoModal()">✕</span>
+            <h2 class="luxury-font" style="margin-bottom: 30px;">Upload Video Advert</h2>
+            <form id="video-form">
+                <div class="form-group">
+                    <label>Video Title</label>
+                    <input type="text" id="video-title" required placeholder="e.g. New Year Collection">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="video-desc" rows="3" placeholder="Brief description of the advert..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Video File</label>
+                    <input type="file" id="video-file" accept="video/*" required>
+                    <p id="video-upload-status" style="font-size: 0.8rem; color: var(--luxury-gold); margin-top: 5px;"></p>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Upload & Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

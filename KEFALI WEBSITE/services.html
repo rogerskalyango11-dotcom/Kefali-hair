@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | KefaliHair Professional Artistry</title>
+    <link rel="stylesheet" href="css/index.css">
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .services-hero {
+            padding: 150px 0 80px;
+            background-color: var(--primary-black);
+            color: white;
+            text-align: center;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .service-card {
+            background: var(--nude-beige);
+            padding: 40px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            background: var(--primary-black);
+            color: white;
+            transform: translateY(-10px);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--luxury-gold);
+        }
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+        .booking-section {
+            background-color: var(--nude-beige);
+            text-align: center;
+            padding: 100px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="services-hero">
+        <div class="container">
+            <span class="section-subtitle" style="color: var(--luxury-gold);">Expert Care</span>
+            <h1 class="section-title" style="color: white; border-bottom: none;">Our Hair Artistry Services</h1>
+            <p>Beyond sales, we provide professional customization and installation to ensure your luxury hair looks perfect.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">✂</div>
+                    <h3>Wig Customization</h3>
+                    <p>Professional knot bleaching, hairline plucking, and lace tinting to ensure your wig looks incredibly natural.</p>
+                    <a href="https://wa.me/256781188323" class="btn btn-outline">Enquire Now</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">💆‍♀️</div>
+                    <h3>Wig Installation</h3>
+                    <p>Expert glue-less or adhesive-based installation for a secure and seamless look that stays perfect for weeks.</p>
+                    <a href="https://wa.me/256781188323" class="btn btn-outline">Book Session</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">✨</div>
+                    <h3>Styling & Modification</h3>
+                    <p>Cuts, layers, curls, or ceramic pressing. We also offer restoration services for your older luxury wigs.</p>
+                    <a href="https://wa.me/256781188323" class="btn btn-outline">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section">
+        <div class="container reveal">
+            <h2 class="section-title">Ready for Your Transformation?</h2>
+            <p style="max-width: 600px; margin: 0 auto 40px;">Book your appointment at our Kampala studio today and let our experts give you the luxury experience you deserve.</p>
+            <a href="https://wa.me/256781188323?text=Hello%20KefaliHair,%20I'd%20like%20to%20book%20a%20service." class="btn btn-primary" style="padding: 20px 50px;">Book via WhatsApp</a>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

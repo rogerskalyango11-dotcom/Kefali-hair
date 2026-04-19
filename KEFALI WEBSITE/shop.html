@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | KefaliHair Luxury Collection</title>
+    <link rel="stylesheet" href="css/index.css">
+    
+    <!-- Supabase Core (Move to head for faster connection) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .page-header {
+            padding: 150px 0 60px;
+            background-color: var(--nude-beige);
+            text-align: center;
+        }
+        .shop-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .filters h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--nude-dark);
+            padding-bottom: 10px;
+        }
+        .filter-group {
+            margin-bottom: 30px;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .filter-group input {
+            margin-right: 10px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                grid-template-columns: 1fr;
+            }
+            .filters {
+                display: none; /* Add a toggle button for mobile later or just stack */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="section-subtitle">Exquisite Artistry</span>
+            <h1 class="section-title">The Wig Collection</h1>
+            <p>Sourced Internationally. Hand-picked for the modern Queen.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container shop-container">
+            <!-- Sidebar Filters -->
+            <aside class="filters">
+                <div class="filter-group">
+                    <h3>Texture</h3>
+                    <label><input type="checkbox" class="filter-checkbox" data-filter="texture" value="Body Wave"> Body Wave</label>
+                    <label><input type="checkbox" class="filter-checkbox" data-filter="texture" value="Straight"> Straight</label>
+                    <label><input type="checkbox" class="filter-checkbox" data-filter="texture" value="Deep Wave"> Deep Wave</label>
+                    <label><input type="checkbox" class="filter-checkbox" data-filter="texture" value="Loose Wave"> Loose Wave</label>
+                </div>
+                <!-- Add more filters like length if needed -->
+            </aside>
+
+            <!-- Product Grid -->
+            <main>
+                <div id="shop-products" class="product-grid">
+                    <!-- Products injected by JS -->
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script>
+        let allProducts = [];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.addEventListener('supabaseReady', () => {
+                initShop();
+            });
+
+            if (window.supabaseClient) {
+                initShop();
+            }
+        });
+
+        async function initShop() {
+            allProducts = await fetchProducts();
+            renderProducts(allProducts);
+
+            // Filter logic
+            const checkboxes = document.querySelectorAll('.filter-checkbox');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const activeFilters = Array.from(checkboxes)
+                        .filter(i => i.checked)
+                        .map(i => i.value);
+                    
+                    if (activeFilters.length === 0) {
+                        renderProducts(allProducts);
+                    } else {
+                        const filtered = allProducts.filter(p => activeFilters.includes(p.texture));
+                        renderProducts(filtered);
+                    }
+                });
+            });
+        }
+
+        function renderProducts(products) {
+            const container = document.getElementById('shop-products');
+            container.innerHTML = '';
+            
+            if (products.length === 0) {
+                container.innerHTML = '<p>No products found matching your criteria.</p>';
+                return;
+            }
+
+            products.forEach(p => {
+                const card = `
+                    <div class="product-card reveal active">
+                        <div class="product-image">
+                            <a href="product.html?id=${p.id}">
+                                <img src="${p.images[0]}" alt="${p.name}">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+                            <p class="product-price">UGX ${p.price.toLocaleString()}</p>
+                            <a href="${getWhatsAppLink(p.name, p.price)}" class="btn btn-sm btn-outline" style="margin-top:10px; font-size: 0.8rem; padding: 10px 15px;" target="_blank">Order Now</a>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', card);
+            });
+        }
+    </script>
+</body>
+</html>

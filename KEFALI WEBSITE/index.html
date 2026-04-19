@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KefaliHair | Luxury Raw Donor Hair Kampala</title>
+    <meta name="description" content="Premium international luxury hair brand specializing in raw donor human hair wigs and professional customization services in Kampala, Uganda.">
+    <link rel="stylesheet" href="css/index.css">
+    
+    <!-- Supabase Core (Move to head for faster connection) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-bg">
+                <img src="assets/images/hero_model.jpg" alt="Luxury Hair Model" id="hero-img">
+            </div>
+            <div class="container hero-content">
+                <span class="section-subtitle reveal">Luxury Raw Donor Hair</span>
+                <h1 class="reveal">Premium Raw Donor Hair Wigs</h1>
+                <p class="reveal">Sourced Globally. Customized Perfectly. Experience the pinnacle of luxury hair artistry in Kampala.</p>
+                <div class="hero-btns reveal">
+                    <a href="shop.html" class="btn btn-primary">Shop Wigs</a>
+                    <a href="https://wa.me/256781188323" class="btn btn-outline">Order on WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Video Advert -->
+        <section class="video-advert-section" id="latest-advert" style="display: none;">
+            <div class="container text-center">
+                <span class="section-subtitle">Monthly Spotlight</span>
+                <h2 class="section-title">Latest Salon Story</h2>
+                <div class="main-video-container reveal">
+                    <video id="main-video-player" controls poster="assets/images/about_hero.jpg">
+                        <source id="main-video-source" src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div id="main-video-info" style="margin-top: 20px;">
+                    <h3 id="main-video-title" class="luxury-font"></h3>
+                    <p id="main-video-desc" style="color: var(--text-muted);"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- More Videos -->
+        <section class="video-gallery" id="more-videos" style="display: none; background-color: var(--nude-beige);">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <h2 class="section-title">More From Kefali</h2>
+                </div>
+                <div class="video-grid" id="secondary-videos">
+                    <!-- Older videos injected here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Follow Kefali Section -->
+        <section class="follow-section reveal">
+            <div class="container text-center">
+                <span class="section-subtitle">Stay Inspired</span>
+                <h2 class="section-title">Follow KefaliHair</h2>
+                <p>See our latest wigs, client styles, and salon transformations</p>
+                <div class="social-grid">
+                    <a href="https://www.tiktok.com/@kefalihair?_r=1&_t=ZS-95fCEfS48jE" class="social-item" target="_blank">
+                        <i class="fa-brands fa-tiktok"></i>
+                        <span>TikTok</span>
+                        <p>Latest wig trends & tips</p>
+                    </a>
+                    <a href="https://www.instagram.com/kefalihair?igsh=MXgwN21nMWY2dHdnaA==" class="social-item" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                        <p>Lifestyle & client styles</p>
+                    </a>
+                    <a href="https://www.snapchat.com/add/kefalihair?share_id=14Z6sKOLoSg&locale=en-US" class="social-item" target="_blank">
+                        <i class="fa-brands fa-snapchat"></i>
+                        <span>Snapchat</span>
+                        <p>Behind the scenes</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process -->
+        <section class="process-section">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <span class="section-subtitle">The Journey</span>
+                    <h2 class="section-title">Our Pure Process</h2>
+                </div>
+                <div class="process-grid">
+                    <div class="process-item reveal">
+                        <div class="process-icon">1</div>
+                        <h3>Sourced Globally</h3>
+                        <p>We hand-select the finest raw donor hair from around the world, ensuring cuticle-aligned, unprocessed quality.</p>
+                    </div>
+                    <div class="process-item reveal">
+                        <div class="process-icon">2</div>
+                        <h3>Customized Perfectly</h3>
+                        <p>Our expert stylists customize each wig to your specifications—bleaching, plucking, and styling to perfection.</p>
+                    </div>
+                    <div class="process-item reveal">
+                        <div class="process-icon">3</div>
+                        <h3>Delivered with Care</h3>
+                        <p>Your luxury hair is delivered to your doorstep or professionally installed at our Kampala studio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-section" style="background-color: var(--nude-beige);">
+            <div class="container">
+                <div class="text-center mb-60">
+                    <span class="section-subtitle">Exquisite Collection</span>
+                    <h2 class="section-title">Featured Wigs</h2>
+                </div>
+                <div class="product-grid" id="featured-products">
+                    <!-- Products injected by JS -->
+                </div>
+                <div class="text-center mt-40">
+                    <a href="shop.html" class="btn btn-outline">View All Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="services-preview">
+            <div class="container grid-2">
+                <div class="services-img reveal">
+                    <img src="assets/images/service_preview.jpg" alt="Wig Installation">
+                </div>
+                <div class="services-content reveal">
+                    <span class="section-subtitle">Expert Artistry</span>
+                    <h2 class="section-title">Professional Services</h2>
+                    <p>At KefaliHair, we don't just sell hair; we create transformations. Our master stylists provide world-class installation and maintenance services.</p>
+                    <ul class="service-list">
+                        <li>Premium Wig Installation</li>
+                        <li>Advanced Customization & Styling</li>
+                        <li>Wig Restoration & Modification</li>
+                    </ul>
+                    <a href="services.html" class="btn btn-gold">Explore Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container text-center">
+                <span class="section-subtitle">Client Love</span>
+                <h2 class="section-title">What Our Queens Say</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-item reveal">
+                        <p>"The quality of the raw donor hair is unmatched. I've had my wig for over 2 years and it still looks brand new!"</p>
+                        <h4>- Sarah M.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <style>
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: calc(-1 * var(--header-height));
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+        .hero-content {
+            color: var(--pure-white);
+            max-width: 700px;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .process-item {
+            text-align: center;
+        }
+        .process-icon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--luxury-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--luxury-gold);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: var(--pure-white);
+            transition: var(--transition);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .product-price {
+            color: var(--luxury-gold);
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .service-list {
+            margin: 30px 0;
+        }
+        .service-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .service-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--luxury-gold);
+        }
+
+        .mb-60 { margin-bottom: 60px; }
+        .mt-40 { margin-top: 40px; }
+
+        .video-advert-section { padding: 100px 0; }
+        .main-video-container {
+            max-width: 900px;
+            margin: 40px auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            background: black;
+            border: 5px solid var(--nude-beige);
+        }
+        .main-video-container video { width: 100%; display: block; }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .secondary-video-card { background: white; padding: 10px; }
+        .secondary-video-card video { width: 100%; height: 180px; object-fit: cover; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .process-grid { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; gap: 40px; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Listen for the custom event from supabase-config.js
+            window.addEventListener('supabaseReady', () => {
+                loadContent();
+            });
+
+            // If it's already ready by the time we load
+            if (window.supabaseClient) {
+                loadContent();
+            }
+
+            async function loadContent() {
+                // 1. Load Videos
+                try {
+                    const videos = await fetchHomeVideos();
+                    if (videos && videos.length > 0) {
+                        const latest = videos[0];
+                        const advertSection = document.getElementById('latest-advert');
+                        const videoPlayer = document.getElementById('main-video-player');
+                        
+                        advertSection.style.display = 'block';
+                        videoPlayer.src = latest.video_url;
+                        videoPlayer.load(); // Ensure the video source is loaded
+                        
+                        document.getElementById('main-video-title').textContent = latest.title;
+                        document.getElementById('main-video-desc').textContent = latest.description;
+
+                        if (videos.length > 1) {
+                            const moreSection = document.getElementById('more-videos');
+                            moreSection.style.display = 'block';
+                            const container = document.getElementById('secondary-videos');
+                            container.innerHTML = ''; // Clear placeholders
+                            
+                            videos.slice(1).forEach(v => {
+                                const html = `
+                                    <div class="secondary-video-card reveal">
+                                        <video src="${v.video_url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                        <h4 class="luxury-font" style="margin-top:10px;">${v.title}</h4>
+                                    </div>
+                                `;
+                                container.insertAdjacentHTML('beforeend', html);
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.error("Video load error:", e);
+                }
+
+                // 2. Load Products
+                const products = await fetchProducts();
+                const featuredList = products.slice(0, 4);
+                const container = document.getElementById('featured-products');
+                container.innerHTML = '';
+
+                featuredList.forEach(p => {
+                    const card = `
+                        <div class="product-card reveal">
+                            <div class="product-image">
+                                <a href="product.html?id=${p.id}" onclick="console.log('Navigating to product:', '${p.id}')">
+                                    <img src="${p.images[0]}" alt="${p.name}">
+                                </a>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+                                <p class="product-price">UGX ${p.price.toLocaleString()}</p>
+                                <a href="${getWhatsAppLink(p.name, p.price)}" class="btn btn-sm btn-outline" style="margin-top:10px; font-size: 0.8rem; padding: 10px 15px;" target="_blank">Order Now</a>
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
